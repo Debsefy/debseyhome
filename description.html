@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Details</title>
+  <link rel="stylesheet" href="stlyle.css">
+  <style>
+    body {
+       font-family: Arial, sans-serif;
+        margin: 0;
+         padding: 20px; 
+         background: #f4f4f4;
+         }
+    .container {
+       max-width: 1000px;
+        margin: auto; 
+        background: white; 
+        padding: 20px;
+         border-radius: 10px;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    h1 {
+       margin-bottom: 10px;
+       }
+    .price {
+       font-size: 1.2rem;
+        font-weight: bold;
+         color: #28a745;
+          margin-bottom: 20px;
+         }
+    .gallery {
+       display: grid;
+        grid-template-columns: repeat(2, 1fr);
+         gap: 15px;
+          margin-bottom: 20px;
+         }
+    .gallery img {
+       width: 100%;
+        height: 220px;
+         object-fit: cover; 
+         border-radius: 8px;
+         }
+    .description {
+       font-size: 1rem;
+        line-height: 1.5; 
+      }
+    .back-btn {
+       display: inline-block;
+        margin-top: 20px;
+         padding: 10px 15px; 
+         background: #007bff;
+          color: white;
+           text-decoration: none; 
+           border-radius: 5px; 
+           transition: background 0.3s ease;
+           }
+    .back-btn:hover { 
+      background: #0056b3;
+     }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="houseName"></h1>
+    <div class="price" id="housePrice"></div>
+    <div class="gallery" id="houseGallery"></div>
+    <div class="description" id="houseDescription"></div>
+    <a href="index.html" class="back-btn">← Back to Listings</a>
+    <button class="book-btn" ><a href="mailto:debsifywebdevelopment@gmail.com">Contact</a></button>
+  </div>
+
+
+
+  <!-- Booking Popup -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>Book Now</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Message" rows="4" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("bookingModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
+    window.onclick = function(event) {
+      let modal = document.getElementById("bookingModal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+  <script>
+    // House data
+    const houses = {
+      1: {
+        name: "Modern Villa",
+        price: "$450,000",
+        images: [
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "This modern villa features a spacious living area, a private swimming pool, and a beautifully landscaped garden."
+      },
+      2: {
+        name: "Cozy Cottage",
+        price: "$250,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A charming countryside cottage, perfect for a quiet retreat surrounded by nature."
+      },
+      3: {
+        name: "City Apartment",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A stylish apartment in the heart of the city with stunning skyline views."
+      },
+      4: {
+        name: "Lavander lane",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "Peacfull cottage with a sunny porch"
+      },
+      5: {
+        name: "The Nook",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "Warm, inviting, and full of character"
+      },
+      6: {
+        name: "Brainwood Cottage",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A snug escape surrounded by nature"
+      },
+      7: {
+        name: "City Apartment",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A stylish apartment in the heart of the city with stunning skyline views."
+      },
+      8: {
+        name: "City Apartment",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A stylish apartment in the heart of the city with stunning skyline views."
+      },
+      9: {
+        name: "City Apartment",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A stylish apartment in the heart of the city with stunning skyline views."
+      },
+      10: {
+        name: "City Apartment",
+        price: "$350,000",
+        images: [
+        "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg",
+          "image/images (25).jpeg",
+          "image/lotus-design-n-print-wRzBarqn3hs-unsplash.jpg"
+        ],
+        description: "A stylish apartment in the heart of the city with stunning skyline views."
+      }
+    };
+
+    // Get house ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const houseId = urlParams.get("id");
+
+    // Populate page
+    if (houses[houseId]) {
+      const house = houses[houseId];
+      document.getElementById("houseName").innerText = house.name;
+      document.getElementById("housePrice").innerText = house.price;
+      document.getElementById("houseDescription").innerText = house.description;
+
+      const gallery = document.getElementById("houseGallery");
+      house.images.forEach(img => {
+        const image = document.createElement("img");
+        image.src = img;
+        gallery.appendChild(image);
+      });
+    } else {
+      document.querySelector(".container").innerHTML = "<h1>House not found</h1><a href='index.html' class='back-btn'>← Back</a>";
+    }
+  </script>
+</body>
+</html>
