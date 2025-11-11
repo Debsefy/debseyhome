@@ -239,17 +239,26 @@ width: 100%;
 .house {
   background: #fff;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   padding: 20px;
   position: relative;
   text-align: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
 }
 
 
 
-.house:hover {
+.house:hover  {
+  transform: scale(1.08) translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+  animation: bounce 0.3s;
+
+}
+
+
+.house:hover img {
   transform: translateY(-5px);
+  transform: scale(1.1); 
 }
 
 .house img {
@@ -259,6 +268,7 @@ width: 100%;
   border-radius: 8px;
   margin-bottom: 15px;
   display: block;
+  transition: transform 0.5s ease;
 }
 .house h3 {
   margin: 10px;
@@ -270,6 +280,9 @@ width: 100%;
   font-size: 0.9rem;
   color: #555;
 }
+
+
+
 /* Buttons overlay */
 .buttons {
   position: absolute;
@@ -379,66 +392,6 @@ margin-left: 110px;
 
 
 
-/* footer */
-footer {
-  background: #222;
-  color: #ddd;
-  padding: 40px 20px 20px;
-  margin-top: 40px;
-}
-
-.footer-container {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  max-width: 1200px;
-  margin: auto;
-  gap: 20px;
-}
-
-.footer-section {
-  flex: 1;
-  min-width: 220px;
-}
-
-.footer-section h3 {
-  color: #fff;
-  margin-bottom: 15px;
-}
-
-.footer-section p {
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.footer-section ul {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-section ul li {
-  margin: 8px 0;
-}
-
-.footer-section ul li a {
-  color: #ddd;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-section ul li a:hover {
-  color: #28a745;
-}
-
-.footer-bottom {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 0.85rem;
-  border-top: 1px solid #444;
-  padding-top: 15px;
-}
-
-
 
 /* services/ services/ */
 .services-container {
@@ -453,16 +406,23 @@ footer {
 }
 
 .service {
-  background: #fff;
+  background: #dedbdb;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   padding: 20px;
   text-align: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+.service:hover  {
+  transform: translateY(-5px);
+
 }
 
-.service:hover {
+
+.service:hover img {
   transform: translateY(-5px);
+  transform: scale(1.1) translateY(-10px);
 }
 
 .service img {
@@ -471,6 +431,7 @@ footer {
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 15px;
+  transition: transform 0.5s ease;
 }
 
 /* Responsive (tablet) */
@@ -518,14 +479,16 @@ footer {
 .apartment {
   background: #f9f9f9;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 8px #5b544c;
   padding: 20px;
   text-align: center;
   transition: transform 0.3s ease;
+
 }
 
 .apartment:hover {
   transform: translateY(-5px);
+  transform: scale(0.8) translateY(-10px);
 }
 
 .apartment img {
@@ -581,8 +544,8 @@ footer {
 .agents {
   text-align: center;
   padding: 60px 20px;
-  background: #f9f9f9;
-}
+  background: #d6ccbf;
+  }
 
 .agents h2 {
   font-size: 2rem;
@@ -614,7 +577,8 @@ footer {
 }
 
 .agent:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px);
+transform: scale(1.12);
 }
 
 .agent img {
@@ -810,3 +774,67 @@ section {
     padding: 15px;
   }
 }
+
+
+
+
+
+/* footer */
+footer {
+  background: #222;
+  color: #ddd;
+  padding: 40px 20px 20px;
+  margin-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 20px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-section h3 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-section p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin: 8px 0;
+}
+
+.footer-section ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+  color: #28a745;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  border-top: 1px solid #444;
+  padding-top: 15px;
+}
+
